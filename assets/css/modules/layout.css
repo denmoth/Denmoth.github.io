@@ -19,6 +19,7 @@ header {
     max-width: 1200px; 
     padding: 0 24px; 
 }
+@media (max-width: 480px) { .header-inner { padding: 0 12px; } }
 
 .left-section {
     display: flex;

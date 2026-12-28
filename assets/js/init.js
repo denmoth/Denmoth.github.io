@@ -20,8 +20,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (document.getElementById('comments-container')) {
                 window.initCommentsModule();
             }
-        } else {
-            console.error("Supabase SDK not loaded or Config missing!");
         }
     } catch(e) {
         console.error("Initialization Critical Error:", e);

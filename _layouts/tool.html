@@ -4,9 +4,8 @@
     {% include head.html %}
 </head>
 <body class="lang-{{ site.active_lang }} tool-body">
+    {% include construction_bar.html %}
     {% include header.html %}
-
-    {% include auth_modal.html %}
 
     <div class="tool-wrapper" id="tool-wrapper">
         <aside class="ad-sidebar left">
@@ -29,27 +28,6 @@
 
             <div class="tool-card" id="tool-card-container">
                 {{ content }}
-            </div>
-
-            <div class="comments-section" id="comments-container">
-                <h3>Comments</h3>
-                
-                <div class="form-group" style="position:relative;">
-                    <div id="guest-input-area" style="margin-bottom:10px; display:none;">
-                        <input type="text" id="guest-name" class="form-input" placeholder="Name (Guest)" style="max-width:300px;">
-                    </div>
-                    <textarea id="comment-input" class="form-area" placeholder="Write a comment..." style="min-height:100px;"></textarea>
-                    <div style="display:flex; justify-content:space-between; margin-top:10px; align-items:center;">
-                        <div style="font-size:0.8rem; color:var(--text-muted);">Markdown supported</div>
-                        <button id="send-comment" class="btn primary">Post Comment</button>
-                    </div>
-                </div>
-
-                <div id="comments-list">
-                    <div style="text-align:center; padding:20px; color:var(--text-muted);">
-                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading...
-                    </div>
-                </div>
             </div>
 
             <footer class="footer" style="margin-top:40px; width:100%; border:none; background:transparent;">
@@ -86,15 +64,6 @@
                 }
             });
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                if(!window.Denmoth?.State?.currentUser) { // Безопасная проверка через State
-                    const ga = document.getElementById('guest-input-area');
-                    if(ga) ga.style.display = 'block';
-                }
-            }, 800);
-        });
     </script>
 </body>
 </html>

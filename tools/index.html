@@ -1,5 +1,6 @@
 ---
 layout: default
+open: true
 title: Modding Tools
 permalink: /tools/
 ---
@@ -199,15 +200,7 @@ permalink: /tools/
 
 <style>
     .tool-card-link { text-decoration: none; color: inherit; }
-    .tool-stats { 
-        margin: 10px 0; 
-        font-size: 0.8rem; 
-        color: var(--text-muted); 
-        display: flex; 
-        align-items: center; 
-        border-top: 1px solid var(--border); 
-        padding-top: 10px;
-    }
+    .tool-stats { display: none; }
 </style>
 
 <script>
@@ -217,33 +210,5 @@ permalink: /tools/
             document.querySelectorAll('.dev-id').forEach(el => el.style.display = 'inline-block');
         }
 
-        // 2. Грузим статистику из Supabase
-        const { data: stats, error: sErr } = await window.supabase
-            .from('tool_stats')
-            .select('tool_id, uses_today');
-            
-        const { data: live, error: lErr } = await window.supabase
-            .from('tool_presence')
-            .select('tool_id'); // Тут нужно сгруппировать, но Supabase JS лимитирован, сделаем на клиенте (для пет проекта ок)
-
-        const cards = document.querySelectorAll('.card[data-tool-id]');
-        
-        cards.forEach(card => {
-            const id = card.dataset.toolId;
-            const useSpan = card.querySelector('.stat-uses');
-            const liveSpan = card.querySelector('.stat-live');
-
-            // Заполняем использования
-            const stat = stats?.find(s => s.tool_id === id);
-            useSpan.innerText = (stat?.uses_today || 0) + ' today';
-
-            // Заполняем онлайн
-            // Фильтруем presence для этого tool_id. 
-            // В идеале нужен .rpc('get_live_counts'), но посчитаем так, если записей мало
-            // Примечание: Это не покажет реальный онлайн без группировки на сервере, если юзеров много.
-            // Но для старта - пойдет.
-            const liveCount = live?.filter(l => l.tool_id === id).length || 0;
-            liveSpan.innerText = liveCount + ' live';
-        });
     });
 </script>

@@ -5,10 +5,11 @@
 </head>
 <body>
     <div class="wrapper">
+        {% if page.open %}{% include construction_bar.html %}{% endif %}
         {% include header.html %}
         
         <main style="width:100%; display:flex; flex-direction:column; flex:1;">
-            {{ content }}
+            {% if page.open %}{{ content }}{% else %}{% include construction.html %}{% endif %}
         </main>
 
         <footer class="footer">
@@ -32,7 +33,6 @@
         </footer>
     </div>
 
-    {% include auth_modal.html %}
     {% include scripts.html %}
 </body>
 </html>

@@ -1,5 +1,5 @@
 ---
-layout: wiki
+layout: default
 title: Configuration
 permalink: /cso/config/
 ---

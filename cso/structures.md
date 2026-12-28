@@ -1,5 +1,5 @@
 ---
-layout: wiki
+layout: default
 title: Structures & Loot
 permalink: /cso/structures/
 ---

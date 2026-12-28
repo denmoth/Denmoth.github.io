@@ -1,5 +1,5 @@
 ---
-layout: wiki
+layout: default
 title: BOP Integration
 permalink: /cso/integration/
 ---
